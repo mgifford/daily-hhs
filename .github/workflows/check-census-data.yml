@@ -64,7 +64,7 @@ jobs:
 
       - name: Open issue if census data is stale
         if: failure() && steps.freshness.conclusion == 'failure'
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const { data: issues } = await github.rest.issues.listForRepo({
