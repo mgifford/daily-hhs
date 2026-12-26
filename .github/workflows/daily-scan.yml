@@ -87,6 +87,10 @@ jobs:
       - name: Run pipeline
         id: pipeline
         shell: bash
+        env:
+          # Lighthouse keeps about 40 MB per scanned page, so a full run needs
+          # more than Node's 4 GB default. The runner has 16 GB.
+          NODE_OPTIONS: --max-old-space-size=8192
         run: |
           set +e
           ARGS=(--scan-mode "$SCAN_MODE" --timeout-ms 90000 --concurrency 2 --max-retries 2 --retry-delay-ms 2000 --inter-scan-delay-ms 1000)
